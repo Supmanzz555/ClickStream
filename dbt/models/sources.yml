@@ -1,0 +1,41 @@
+version: 2
+
+sources:
+  - name: clickstream
+    database: warehouse
+    schema: public
+    tables:
+      - name: raw_events
+        description: Raw clickstream events from Redpanda via Spark
+        columns:
+          - name: event_id
+            description: Primary key
+            tests:
+              - unique
+              - not_null
+          - name: user_id
+            description: User identifier
+            tests:
+              - not_null
+          - name: timestamp
+            description: Event timestamp (ISO 8601 string)
+      - name: sessions
+        description: Sessionized events from Spark streaming (update-mode, may have duplicates)
+        columns:
+          - name: session_id
+            tests:
+              - not_null
+          - name: user_id
+            tests:
+              - not_null
+      - name: realtime_metrics
+        description: Live aggregated metrics
+      - name: user_features
+        description: ML-ready per-user feature vectors computed by Spark
+        columns:
+          - name: user_id
+            tests:
+              - unique
+              - not_null
+          - name: purchase_propensity
+            description: Ratio of purchase sessions to total sessions

@@ -1,5 +1,5 @@
 WITH source AS (
-    SELECT * FROM {{ ref('stg_users') }}
+    SELECT * FROM {{ ref('stg_userz') }}
 )
 
 SELECT
